@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1 class="title">Tasks</h1>
+          <p class="subtitle">Простой список задач поверх вашего REST API</p>
+        </div>
+        <button id="refreshBtn" class="btn btn-secondary" type="button">Обновить</button>
+      </header>
+
+      <section class="card">
+        <form id="createForm" class="form">
+          <label class="label">
+            Название
+            <input
+              id="titleInput"
+              class="input"
+              name="title"
+              placeholder="Например: Купить молоко"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="label">
+            Статус
+            <select id="statusSelect" class="select" name="status">
+              <option value="todo" selected>todo</option>
+              <option value="done">done</option>
+            </select>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Создать</button>
+        </form>
+
+        <p id="errorBox" class="error" hidden></p>
+      </section>
+
+      <section class="card">
+        <div class="listHeader">
+          <h2 class="h2">Список</h2>
+          <span id="countPill" class="pill">0</span>
+        </div>
+        <div id="list" class="list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
